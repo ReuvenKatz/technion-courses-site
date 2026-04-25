@@ -493,58 +493,109 @@ body.home-page .tile.empty {
    RESPONSIVE
    ============================================================ */
 
-@media (max-width: 700px) {
+/* Prevent horizontal scrolling on all screen sizes */
+body { overflow-x: hidden; }
+
+/* ── ≤ 900px : Tablet — stack home page vertically ──────── */
+@media (max-width: 900px) {
+
+  /* Home: single column, profile above tiles, both centered */
   .home-layout {
     grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.5rem;
   }
 
   .profile-col {
-    flex-direction: row;
-    text-align: left;
-    gap: 1rem;
     align-items: center;
+    text-align: center;
+    width: 100%;
   }
 
-  .profile-img { width: 90px; height: 90px; }
-
+  /* Tiles: fluid 3-column, no fixed cm units */
   .tile-grid {
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: none;
     column-gap: 0.8rem;
-    row-gap: 0.7rem;
+    row-gap: 0.8rem;
     width: 100%;
-    justify-content: stretch;
+    max-width: 480px;
+    justify-content: center;
+    margin: 0 auto;
   }
 
+  /* Square tiles via aspect-ratio — no fixed pixel/cm heights */
   .tile {
     width: 100%;
-    height: 0;
-    padding-bottom: 100%;
-    position: relative;
-  }
-
-  /* re-centre text in percentage-height tiles */
-  .tile span {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.4rem;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .about-photo {
-    display: block;
-    margin: 0 auto 1rem;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }
 
-@media (max-width: 480px) {
+/* ── ≤ 600px : Phone — reduced font, 2-col tiles, nav wrap ─ */
+@media (max-width: 600px) {
+
+  /* Reduce site-wide font from 150% to 120% (~20% above default) */
+  html { font-size: 120%; }
+
+  main { padding: 1.25rem 0.9rem 2rem; }
+
+  /* Nav: wrap links to second row; ensure 44 px tap targets */
+  nav { padding: 0 0.25rem; }
   nav ul { flex-wrap: wrap; }
-  nav ul li a { padding: 0.65rem 1rem; }
-  .course-meta { flex-direction: column; gap: 0.6rem; }
+  nav ul li a {
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Profile photo: smaller on phones */
+  .profile-img { width: 120px; height: 120px; }
+  .profile-name { font-size: 1.1rem; }
+
+  /* Tiles: 2-column on phones */
+  .tile-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 340px;
+  }
+
+  /* Hide the 2 empty filler cells so no blank gap appears */
+  .tile.empty { display: none; }
+
+  /* Tile text: slightly smaller to fit narrower tiles */
+  .tile { font-size: 0.82rem; }
+
+  /* Course pages: stack meta items and shrink heading */
+  .course-meta { flex-direction: column; gap: 0.5rem; }
+  .course-header h1 { font-size: 1.5rem; }
+
+  /* About page: stack date above role in resume rows */
+  .resume-row {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .resume-row dt {
+    font-size: 0.8rem;
+    color: #888;
+  }
+
+  /* Contact table: let the label column wrap */
+  .contact-table td:first-child {
+    white-space: normal;
+    width: auto;
+    min-width: 70px;
+  }
+}
+
+/* ── ≤ 400px : Very small phones — single-column tiles ───── */
+@media (max-width: 400px) {
+
+  .tile-grid {
+    grid-template-columns: 1fr;
+    max-width: 220px;
+  }
+
+  .profile-img { width: 90px; height: 90px; }
 }
