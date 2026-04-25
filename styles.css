@@ -1,0 +1,550 @@
+/* ============================================================
+   TECHNION COURSES SITE — Main Stylesheet
+   All colours and sizes below can be adjusted freely.
+   ============================================================ */
+
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 150%; scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  color: #222;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navigation bar ───────────────────────────────────────── */
+nav {
+  background: #003366;          /* navy blue */
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+nav ul li a {
+  display: block;
+  padding: 1rem 1.4rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.18s, color 0.18s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+}
+
+/* ── Page wrapper ─────────────────────────────────────────── */
+main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+  background: #003366;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #ffffff;
+}
+
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+
+.home-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+/* ── Profile column ───────────────────────────────────────── */
+.profile-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #B3D9E8;
+  background: #e8f4f8;
+}
+
+.profile-name {
+  margin-top: 1rem;
+  font-size: 1.45rem;
+  font-weight: bold;
+  color: #1a3a4a;
+}
+
+.profile-title {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: #555;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-style: italic;
+}
+
+/* ── Profile heading (home page only) ────────────────────── */
+.profile-heading {
+  font-size: 1.15rem;
+  font-weight: bold;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1a3a4a;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+/* ── CTA tile grid ────────────────────────────────────────── */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4.2cm);  /* 3.5cm × 1.2 = 4.2cm */
+  grid-template-rows: repeat(3, 4.2cm);
+  column-gap: 1.4rem;                        /* doubled from 0.7rem */
+  row-gap: 0.7rem;                           /* unchanged */
+  justify-content: end;                      /* push grid to far right */
+}
+
+.tile {
+  width: 4.2cm;
+  height: 4.2cm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.94rem;                        /* 0.78rem × 1.2 */
+  font-weight: 600;
+  color: #2c2c2c;
+  text-decoration: none;
+  line-height: 1.3;
+  border: 3px solid #000;                    /* solid black 3px border */
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  filter: brightness(0.95);
+}
+
+.tile.yellow { background: #FFF9C4; }
+.tile.pink   { background: #F8BBD0; }
+
+/* empty placeholder cells in the grid */
+.tile.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ============================================================
+   COURSE / WORKSHOP DETAIL PAGE
+   ============================================================ */
+
+.course-header {
+  border-bottom: 2px solid #B3D9E8;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.course-header h1 {
+  font-size: 2rem;
+  color: #1a3a4a;
+}
+
+.course-hebrew {
+  font-size: 1.25rem;
+  color: #444;
+  margin-top: 0.3rem;
+  direction: rtl;
+  text-align: left;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.course-meta {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.course-meta .meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-meta .meta-label {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+}
+
+.course-meta .meta-value {
+  font-size: 1rem;
+  color: #222;
+}
+
+.course-description {
+  margin-top: 1.5rem;
+}
+
+.course-description h2,
+.course-syllabus h2 {
+  font-size: 1.15rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1a3a4a;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.course-syllabus {
+  margin-top: 1.5rem;
+}
+
+.course-syllabus ul {
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+
+.course-syllabus ul li {
+  margin-bottom: 0.4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  color: #0070a8;
+  text-decoration: none;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.about-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #B3D9E8;
+}
+
+.about-text h1 {
+  font-size: 1.8rem;
+  color: #1a3a4a;
+}
+
+.about-text .about-title {
+  font-size: 1rem;
+  color: #555;
+  font-style: italic;
+  margin-top: 0.2rem;
+  margin-bottom: 1.2rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.about-text p { margin-bottom: 1rem; }
+
+.about-credentials {
+  margin-top: 1.2rem;
+}
+
+.about-credentials h2 {
+  font-size: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1a3a4a;
+  margin-bottom: 0.5rem;
+}
+
+.about-credentials ul {
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+
+.about-credentials ul li { margin-bottom: 0.3rem; }
+
+/* ── Resume sections (Appointments, Education, etc.) ──── */
+.resume-section {
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #d0d0d0;
+}
+
+.resume-section h2 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #1a3a4a;
+  margin-bottom: 0.75rem;
+}
+
+/* Two-column layout: date on the left, role/degree on the right */
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.resume-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.resume-row dt {
+  font-weight: 600;
+  color: #555;
+  white-space: nowrap;
+}
+
+.resume-row dd {
+  color: #222;
+}
+
+/* Bulleted lists for Areas of Interest and Honors */
+.resume-bullets {
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+
+.resume-bullets li {
+  margin-bottom: 0.35rem;
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+
+.contact-section h1 {
+  font-size: 1.8rem;
+  color: #1a3a4a;
+  border-bottom: 2px solid #B3D9E8;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 520px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.contact-table td {
+  padding: 0.55rem 0.8rem;
+  vertical-align: top;
+}
+
+.contact-table td:first-child {
+  font-weight: bold;
+  color: #555;
+  white-space: nowrap;
+  width: 110px;
+}
+
+.contact-links {
+  margin-top: 1.5rem;
+}
+
+.contact-links h2 {
+  font-size: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1a3a4a;
+  margin-bottom: 0.6rem;
+}
+
+.contact-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-links ul li { margin-bottom: 0.4rem; }
+
+.contact-links ul li a {
+  color: #0070a8;
+  text-decoration: none;
+}
+
+.contact-links ul li a:hover { text-decoration: underline; }
+
+/* ============================================================
+   HOME PAGE — DARK THEME
+   Scoped via class="home-page" on <body> in index.html only.
+   Other pages are unaffected.
+   ============================================================ */
+
+body.home-page {
+  background: #000000;
+  color: #ffffff;
+}
+
+body.home-page footer {
+  background: #003366;
+  color: #ffffff;
+}
+
+body.home-page .profile-heading {
+  color: #ffffff;
+}
+
+body.home-page .profile-name {
+  color: #ffffff;
+}
+
+body.home-page .profile-title {
+  color: #bbbbbb;
+}
+
+body.home-page .profile-img {
+  border-color: #555555;
+  background: #222222;
+}
+
+/* Course tiles (6): mid-gray, white text */
+body.home-page .tile,
+body.home-page .tile.yellow {
+  background: #606060;
+  color: #ffffff;
+}
+
+/* Workshop tile: lighter gray so it stands out; black text for readability */
+body.home-page .tile.pink {
+  background: #A0A0A0;
+  color: #000000;
+}
+
+body.home-page .tile:hover {
+  background: #787878;
+  filter: none;
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.12);
+}
+
+/* Workshop tile hover: lighten rather than darken */
+body.home-page .tile.pink:hover {
+  background: #B8B8B8;
+}
+
+body.home-page .tile.empty {
+  background: transparent;
+  border: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 700px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-col {
+    flex-direction: row;
+    text-align: left;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .profile-img { width: 90px; height: 90px; }
+
+  .tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: none;
+    column-gap: 0.8rem;
+    row-gap: 0.7rem;
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .tile {
+    width: 100%;
+    height: 0;
+    padding-bottom: 100%;
+    position: relative;
+  }
+
+  /* re-centre text in percentage-height tiles */
+  .tile span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    display: block;
+    margin: 0 auto 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  nav ul { flex-wrap: wrap; }
+  nav ul li a { padding: 0.65rem 1rem; }
+  .course-meta { flex-direction: column; gap: 0.6rem; }
+}

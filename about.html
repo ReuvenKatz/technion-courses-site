@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Reuven Katz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Me</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Main content ── -->
+  <main>
+    <div class="about-layout" id="about-layout">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+
+  <footer>
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const ab = siteData.aboutMe;
+
+    /* ── Footer ── */
+    document.getElementById('footer-text').textContent =
+      `© ${new Date().getFullYear()} ${ab.name} · ${ab.institution}`;
+
+    /* ── Optional intro bio — skip if still a placeholder ── */
+    const bioHTML = ab.bioParagraphs
+      .filter(p => !p.startsWith('['))
+      .map(p => `<p>${p}</p>`)
+      .join('');
+
+    /* ── Appointments: two-column rows ── */
+    const appointmentsHTML = ab.appointments
+      .map(a => `<div class="resume-row"><dt>${a.years}</dt><dd>${a.role}</dd></div>`)
+      .join('');
+
+    /* ── Education: two-column rows ── */
+    const educationHTML = ab.education
+      .map(e => `<div class="resume-row"><dt>${e.years}</dt><dd>${e.degree}</dd></div>`)
+      .join('');
+
+    /* ── Areas of Interest: bulleted list ── */
+    const areasHTML = ab.areasOfInterest
+      .map(item => `<li>${item}</li>`)
+      .join('');
+
+    /* ── Honors and Awards: bulleted list ── */
+    const honorsHTML = ab.honorsAndAwards
+      .map(h => `<li>${h}</li>`)
+      .join('');
+
+    document.getElementById('about-layout').innerHTML = `
+      <div class="about-text" style="grid-column: 1 / -1;">
+        <h1>${ab.name}</h1>
+        <div class="about-title">${ab.title}</div>
+        ${bioHTML}
+
+        <div class="resume-section">
+          <h2>Appointments</h2>
+          <dl class="resume-list">${appointmentsHTML}</dl>
+        </div>
+
+        <div class="resume-section">
+          <h2>Education</h2>
+          <dl class="resume-list">${educationHTML}</dl>
+        </div>
+
+        <div class="resume-section">
+          <h2>Areas of Interest</h2>
+          <ul class="resume-bullets">${areasHTML}</ul>
+        </div>
+
+        <div class="resume-section">
+          <h2>Selected Honors and Awards</h2>
+          <ul class="resume-bullets">${honorsHTML}</ul>
+        </div>
+
+      </div>
+    `;
+  </script>
+</body>
+</html>

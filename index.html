@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reuven Katz — Technion Courses</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home-page">
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Main content ── -->
+  <main>
+    <div class="home-layout">
+
+      <!-- Left column: profile -->
+      <div class="profile-col" id="profile-col">
+        <!-- photo, name, and title injected by JS from data.js -->
+      </div>
+
+      <!-- Right column: tile grid -->
+      <div class="tile-grid" id="tile-grid">
+        <!-- tiles injected by JS from data.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span id="footer-text"></span>
+  </footer>
+
+  <!-- Load admin data, then render -->
+  <script src="data.js"></script>
+  <script>
+    /* ── Profile column ── */
+    const ab = siteData.aboutMe;
+    document.getElementById('profile-col').innerHTML = `
+      <h2 class="profile-heading">My Technion Courses and Workshop</h2>
+      <img class="profile-img" src="${ab.photoPath}" alt="${ab.photoAlt}" />
+      <div>
+        <div class="profile-name">${ab.name}</div>
+        <div class="profile-title">${ab.title}</div>
+      </div>
+    `;
+
+    /* ── Tile grid ── */
+    const grid = document.getElementById('tile-grid');
+    siteData.courses.forEach(c => {
+      const a = document.createElement('a');
+      a.href = `course.html?id=${encodeURIComponent(c.id)}`;
+      a.className = `tile ${c.tileColor}`;
+      a.innerHTML = `<span>${c.englishName}</span>`;
+      a.title = c.englishName;
+      grid.appendChild(a);
+    });
+
+    // Fill remaining cells (grid has 9 slots — 7 used, 2 empty)
+    const used = siteData.courses.length;
+    const total = 9;
+    for (let i = used; i < total; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'tile empty';
+      grid.appendChild(empty);
+    }
+
+    /* ── Footer ── */
+    document.getElementById('footer-text').textContent =
+      `© ${new Date().getFullYear()} ${ab.name} · ${ab.institution}`;
+  </script>
+</body>
+</html>

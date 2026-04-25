@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course — Reuven Katz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Main content ── -->
+  <main id="course-main">
+    <!-- Content injected by JS after loading data.js -->
+    <p>Loading…</p>
+  </main>
+
+  <footer>
+    <span id="footer-text"></span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    /* ── Footer ── */
+    const ab = siteData.aboutMe;
+    document.getElementById('footer-text').textContent =
+      `© ${new Date().getFullYear()} ${ab.name} · ${ab.institution}`;
+
+    /* ── Find the course/workshop by ?id= URL param ── */
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const course = siteData.courses.find(c => c.id === id);
+
+    const main = document.getElementById('course-main');
+
+    if (!course) {
+      main.innerHTML = `
+        <a class="back-link" href="index.html">← Back to Home</a>
+        <p>Course not found. Please return to the <a href="index.html">home page</a>.</p>
+      `;
+    } else {
+      /* Update <title> */
+      document.title = `${course.englishName} — Reuven Katz`;
+
+      /* Determine label (Course vs Workshop) */
+      const isWorkshop = course.tileColor === 'pink';
+      const typeLabel  = isWorkshop ? 'Workshop' : 'Course';
+
+      /* Build topics list items */
+      const topicsItems = course.topicsToBeCovered
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      /* Render page */
+      main.innerHTML = `
+        <a class="back-link" href="index.html">← Back to Home</a>
+
+        <div class="course-header">
+          <h1>${course.englishName}</h1>
+          <div class="course-hebrew" dir="rtl" lang="he">${course.hebrewName}</div>
+
+          <div class="course-meta">
+            <div class="meta-item">
+              <span class="meta-label">Type</span>
+              <span class="meta-value">${typeLabel}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">${typeLabel} Number</span>
+              <span class="meta-value">${course.courseNumber}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Credits</span>
+              <span class="meta-value">${course.credits}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-description">
+          <h2>Description</h2>
+          <p>${course.shortDescription}</p>
+        </div>
+
+        <div class="course-syllabus">
+          <h2>Topics to be covered</h2>
+          <ul>${topicsItems}</ul>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
